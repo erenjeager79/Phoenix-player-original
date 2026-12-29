@@ -1,0 +1,161 @@
+Phoenix Player 0.3.0 (formerly RoomStage Player; same package in.roomstage.player)
+
+0.3.0 fast AV1 decoding: libroomstageVideo.so now also contains dav1d 1.5.1
+(VideoLAN), used through FFmpeg's libdav1d wrapper. dav1d is
+Copyright (c) 2018-2019, VideoLAN and dav1d authors, BSD 2-Clause license:
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+  1. Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright notice,
+     this list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+dav1d source: https://downloads.videolan.org/pub/videolan/dav1d/1.5.1/
+(build script: native/build-dav1d.sh in the source zip).
+
+0.3.0 Dolby Vision profile 7 -> 8.1: DvRpu.java / DvConvert.java are a new Java
+implementation whose RPU parsing and profile-8.1 conversion follow dovi_tool /
+dolby_vision (https://github.com/quietvoid/dovi_tool), Copyright (c) quietvoid,
+MIT License:
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+Dolby Vision is a trademark of Dolby Laboratories. The conversion only rewrites
+metadata so the phone's own Dolby Vision decoder can play the base layer with
+dynamic metadata; the profile-7 enhancement layer (MEL/FEL) is not decoded.
+
+RoomStage Player 0.1.0-phase0 (package in.roomstage.player)
+Separate video player app. Feasibility build (Phase 0). Not RoomStage Cinema.
+
+LICENSING OF THIS APK
+This APK bundles the Jellyfin build of the Media3 FFmpeg decoder extension
+(org.jellyfin.media3:media3-ffmpeg-decoder 1.9.0+1, native libffmpegJNI.so),
+which its publisher licenses under the GNU General Public License v3.0.
+The APK as distributed is therefore a combined work under GPL-3.0
+(see LICENSE-GPL-3.0.txt). Complete corresponding source for the
+RoomStage parts is provided in the accompanying source zip. FFmpeg source:
+https://ffmpeg.org/ ; Jellyfin build: https://github.com/jellyfin/jellyfin-androidx-media
+
+RoomStage Player 0.2.7 adds libroomstageVideo.so: RoomStage's own small JNI video
+decoder (native/rs_video.c) statically linked with FFmpeg 7.1.1 libavcodec,
+libavfilter and libavutil, configured LGPL-2.1-or-later only (no --enable-gpl,
+no --enable-nonfree; decoders vc1, wmv3, mpeg1video, mpeg2video, h264; filter
+bwdif). FFmpeg is licensed under the GNU Lesser General Public License 2.1 or
+later. The exact build scripts (native/build-ffmpeg.sh, native/build-native.sh)
+are in the source zip, so the library can be rebuilt and replaced; FFmpeg
+7.1.1 source: https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz
+
+0.2.8 full ASS/SSA subtitles: libroomstageAss.so (native/rs_ass.c and the
+Android font provider native/ass/ass_android.c, ISC) built from:
+ - libass 0.17.3, Copyright (C) 2006 Evgeniy Stepanov and the libass
+   contributors, ISC license.
+ - FreeType 2.13.3: Portions of this software are copyright (C) 2024 The
+   FreeType Project (www.freetype.org). All rights reserved. Used under the
+   FreeType License (FTL).
+ - GNU FriBidi 1.0.16, GNU Lesser General Public License 2.1 or later. It is
+   in a separate shared library that can be rebuilt and replaced
+   (native/build-ass.sh and all build inputs are in the source zip; FriBidi
+   source: https://github.com/fribidi/fribidi/releases/tag/v1.0.16).
+ - HarfBuzz 10.1.0, Copyright (C) the HarfBuzz authors, "Old MIT" license.
+Subtitle fonts come from the phone (/system/fonts) or from the video file
+itself (Matroska attachments); no font is bundled.
+
+RoomStage code (renderer, player UI): Apache License 2.0 (LICENSE-APACHE-2.0.txt),
+which is compatible with GPL-3.0.
+AndroidX Media3 / ExoPlayer 1.9.0, AndroidX libraries, Guava: Apache License 2.0.
+Kotlin standard library: Apache License 2.0.
+
+RoomStage audio: the RoomStage Cinema 0.13 Binaural, Scene, DialogueClarity and
+MasterDynamics sources and the SADIE II D1 HRTF grid are included byte-for-byte
+unchanged. New: DiscreteRenderer (each real decoded channel rendered through the
+measured HRIR of its own virtual speaker position; no upmixing, no source
+separation, no reverb), RoomStageEngine and the Media3 integration.
+Dolby Atmos / DTS:X object or height information is not rendered: such tracks
+play as their 7.1/5.1 base channels.
+
+PREVIOUS NOTICES FOLLOW
+RoomStage Cinema 0.10-leveler-fix-preview
+Corrective leveler: asymmetric attack/recovery, gain hold/deadband and pause rearm.
+Existing auto-preamp, sample-limiter and knee code retained; measured HRTFs,
+spatial/dialogue processors, capture scope and platform profiles unchanged.
+No claim of an exact Opura port.
+
+PREVIOUS NOTICES FOLLOW
+RoomStage Cinema 0.9-ship2-dialogue-preview
+Ship 2: optional Center-mid pre-render de-mud/presence EQ, independent live control.
+EQ difference is rendered through the existing center HRIR; no source separation.
+Ship 1 MasterDynamics source unchanged; spatial routing and measured data unchanged.
+No added room reflections or resampler changes. New EQ implementation: Apache-2.0.
+
+PREVIOUS NOTICES FOLLOW
+RoomStage Cinema 0.8-ship1-dynamics-preview
+Ship 1 changes: independent master auto-preamp/sample limiter and RMS leveler,
+smoothed live controls, settings IPC and gain diagnostics. No new measured data,
+spatial routing, dialogue EQ, room reflections or resampler changes.
+Implementation is a new module from supplied constants, not an Opura binary/source port.
+
+PREVIOUS NOTICES FOLLOW
+RoomStage Cinema 0.7-cinema-preview
+Adapted 2026-11-27 from the supplied RoomStage 0.6 source.
+Changes: stereo-derived 5.1/7.1-style movie matrices, mode-dependent source labels,
+movie layout state/UI, capture-format validation and diagnostics, separate app identity.
+No personalized KZ equalization or discrete multichannel decoding.
+HRTF binary data and measured-data provenance unchanged.
+
+BASELINE NOTICES FOLLOW
+RoomStage 0.6-full-scene-preview
+Original application implementation. Apache License 2.0. No warranty.
+
+HRTF data: SADIE II Database v2-2, D1 Neumann KU100.
+Copyright 2018 University of York.
+Creators: University of York AudioLab, Gavin Kearney, Callum Armstrong, Lewis Thresh.
+Licensed under the Apache License, Version 2.0.
+https://zenodo.org/records/12092466
+DOI: 10.5281/zenodo.12092466
+Research paper: https://doi.org/10.3390/app8112029
+
+MODIFICATIONS: selected a regular 15-degree grid (312 entries, 266 unique
+geometric directions with repeated poles), retained 48 kHz/256-tap measured
+left/right HRIRs, applied one common linear reference gain of 1.448842033902467,
+converted to a compact float32 bank. Runtime interpolation and bounded distance
+gain are applied by the original application code. Original data already contain
+University of York's low-frequency extension, diffuse-field equalization and
+windowing, as documented in the source SOFA metadata. No KZ-specific or personal
+headphone correction is claimed. See HRTF-PROVENANCE.json for hashes, source
+indices, exact metadata and reproducible processing.
+
+Interface inspired by user-supplied screenshots. No original application code,
+logos, album artwork, branding, or proprietary audio processing is included.
+No affiliation with Xiaomi, iQOO, KZ, or the app shown in the references.
+
+Streaming dependencies: Shizuku API/provider/aidl/shared 13.1.5,
+Copyright (c) 2021 RikkaW, MIT license. See SHIZUKU-LICENSE.txt.
+AndroidX annotation 1.3.0, Android Open Source Project, Apache-2.0.
+Shell attribution/policy approach informed by Android 14 AOSP framework and
+Genymobile scrcpy v3.3.4 (Apache-2.0); see STREAMING-SOURCES.md in source.
+These libraries do not establish device compatibility or authorization to
+redistribute or download any music. No source-app code, login, tokens or media
+URLs are accessed. No affiliation with YouTube, Google, Stash, or Mochy Music.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.3.0 Phoenix Player: the platform theme as before (DeviceDefault, no action bar, fullscreen), only the accent changed
+     from the phone's blue to the Phoenix purple (#9D51A9 -> #7851A9). Dialog sliders, radio buttons, check boxes and dialog
+     buttons use it; switches are drawn by GlassUi.styleSwitch. -->
+<resources>
+    <style name="PhoenixDialog" parent="@android:style/Theme.DeviceDefault.Dialog.Alert">
+        <item name="android:colorAccent">#B97CC4</item>
+        <item name="android:colorControlActivated">#9D51A9</item>
+    </style>
+    <style name="Phoenix" parent="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
+        <item name="android:colorAccent">#9D51A9</item>
+        <item name="android:colorControlActivated">#9D51A9</item>
+        <item name="android:colorPrimary">#7851A9</item>
+        <item name="android:alertDialogTheme">@style/PhoenixDialog</item>
+    </style>
+</resources>

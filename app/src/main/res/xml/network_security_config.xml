@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.2.6: plain http is needed for Stremio's streaming server (http://127.0.0.1:11470/...) and for plain-http direct links.
+     Trust only the system certificate store for https (no user-added CAs). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

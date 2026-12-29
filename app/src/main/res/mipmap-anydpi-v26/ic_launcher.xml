@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 0.4.37: the launcher is the user's own phoenix now, not the old drawn bird -->
+    <background android:drawable="@drawable/ic_bg"/>
+    <foreground android:drawable="@drawable/ic_launcher_fg"/>
+</adaptive-icon>
